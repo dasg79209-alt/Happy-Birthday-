@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Subha Da!</title>
+    <style>
+        /* মূল ব্যাকগ্রাউন্ড ও রিসেট */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            position: relative;
+            padding: 20px;
+        }
+
+        /* চারদিকের ভাসমান অ্যানিমেশন এলিমেন্ট */
+        .background-animation {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .bubble {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            animation: float Up 8s infinite ease-in-out;
+        }
+
+        /* মূল উইশিং কার্ড */
+        .wish-container {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            max-width: 600px;
+            width: 100%;
+            color: #fff;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+            z-index: 2;
+            opacity: 0;
+            transform: translateY(50px);
+            animation: fadeInUp 1.5s forwards cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            color: #ffedff;
+            text-shadow: 0 0 10px #ff007f, 0 0 20px #ff007f;
+            margin-bottom: 15px;
+            animation: pulse 2s infinite;
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            color: #ffd700;
+            margin-bottom: 20px;
+        }
+
+        .wishes {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            color: #e0e0e0;
+        }
+
+        /* ইমেজ বক্স এবং স্লাইডার */
+        .photo-box-wrapper {
+            margin-top: 20px;
+        }
+
+        .click-btn {
+            background: linear-gradient(45deg, #ff007f, #ff758c);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: 0.3s transform, 0.3s box-shadow;
+            box-shadow: 0 5px 15px rgba(255, 0, 127, 0.4);
+            margin-bottom: 20px;
+        }
+
+        .click-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(255, 0, 127, 0.6);
+        }
+
+        .slider-box {
+            width: 100%;
+            height: 0;
+            overflow: hidden;
+            position: relative;
+            border-radius: 15px;
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.5);
+            transition: height 0.5s ease-in-out, padding 0.5s ease-in-out;
+            background: rgba(0, 0, 0, 0.3);
+        }
+
+        .slider-box.active {
+            height: 300px;
+            border: 2px solid rgba(255, 215, 0, 0.5);
+            margin-top: 15px;
+        }
+
+        .slide {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transform: scale(0.8) rotate(-5deg);
+            transition: opacity 0.8s ease-in-out, transform 0.8s ease-in-out;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .slide.current {
+            opacity: 1;
+            transform: scale(1) rotate(0deg);
+        }
+
+        .slide img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: cover;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        /* অ্যানিমেশন কিফ্রেম সমূহ */
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.03); text-shadow: 0 0 15px #ff007f, 0 0 30px #ff007f; }
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) scale(0); opacity: 0; }
+            50% { opacity: 0.8; }
+            100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+        }
+
+        /* রেসপনসিভ ডিজাইন (মোবাইল এবং ট্যাবলেট এর জন্য) */
+        @media (max-width: 768px) {
+            h1 { font-size: 1.8rem; }
+            h2 { font-size: 1.2rem; }
+            .wishes { font-size: 0.95rem; }
+            .slider-box.active { height: 220px; }
+            .wish-container { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ব্যাকগ্রাউন্ডের ভাসমান বুদবুদ এনিমেশন -->
+    <div class="background-animation" id="bg-anime"></div>
+
+    <!-- মূল উইশিং উইন্ডো -->
+    <div class="wish-container">
+        <h1>🎉 HAPPY BIRTHDAY SUBHA DA ! 🎉</h1>
+        <h2>MANY MANY RETURNS OF THE DAY ! 🎂</h2>
+        
+        <p class="wishes">
+            আমাদের দোকানের সেরা অভিভাবক এবং একজন অসাধারণ মানুষকে জন্মদিনের অনেক অনেক শুভেচ্ছা ও ভালোবাসা। 
+            তোমার  হাত ধরেই আমাদের এই প্রতিষ্ঠান আরও এগিয়ে যাক। ঈশ্বর তোমার  জীবনকে সুখ, সমৃদ্ধি এবং 
+            উত্তম স্বাস্থ্যে ভরিয়ে রাখুন। আজকের দিনটি তোমার  অনেক আনন্দে কাটুক! ✨
+        </p>
+
+        <!-- ফটো গ্যালারি সেকশন -->
+        <div class="photo-box-wrapper">
+            <button class="click-btn" onclick="toggleSlider()"> বিশেষ মুহূর্তগুলো দেখতে  Click Hear 🎁</button>
+            
+            <div class="slider-box" id="photoSlider">
+                <!-- এখানে আপনার ছবির নাম বা লিংক বসাবেন (image1.jpeg, image2.jpeg, image3.jpeg,image4.jpeg,image5.jpeg,image6.jpeg ইত্যাদি) -->
+                <div class="slide current"><img src="image1.jpeg" alt="Subha Da 1"></div>
+                <div class="slide"><img src="image2.jpeg" alt="Subha Da 2"></div>
+                <div class="slide"><img src="image3.jpeg" alt="Subha Da 3"></div>
+                <div class="slide"><img src="image4.jpeg" alt="Subha Da 4"></div>
+                <div class="slide"><img src="image5.jpeg" alt="Subha Da 5"></div>
+                <div class="slide"><img src="image6.jpeg" alt="Subha Da 6"></div>
+      </div>
+          </div>
+      </div>
+          </div>
+      </div>
+          </div>
+
+    <script>
+        // ব্যাকগ্রাউন্ডের জন্য ডাইনামিক অ্যানিমেশন তৈরি করা
+        const bg = document.getElementById('bg-anime');
+        const colors = ['#ff007f', '#ffd700', '#00f0ff', '#ff758c', '#00ff00'];
+        
+        for (let i = 0; i < 25; i++) {
+            const bubble = document.createElement('div');
+            bubble.classList.add('bubble');
+            
+            // র্যান্ডম সাইজ ও পজিশন
+            const size = Math.random() * 60 + 20;
+            bubble.style.width = `${size}px`;
+            bubble.style.height = `${size}px`;
+            bubble.style.left = `${Math.random() * 100}%`;
+            bubble.style.animationDelay = `${Math.random() * 7}s`;
+            bubble.style.animationDuration = `${Math.random() * 5 + 5}s`;
+            bubble.style.background = colors[Math.floor(Math.random() * colors.length)] + '22'; // হালকা কালার ওবং অপাসিটি
+            
+            bg.appendChild(bubble);
+        }
+
+        // স্লাইডার বক্স ওপেন এবং অটো স্ক্রল করা
+        let sliderInterval;
+        function toggleSlider() {
+            const slider = document.getElementById('photoSlider');
+            slider.classList.toggle('active');
+            
+            if(slider.classList.contains('active')) {
+                startSlider();
+            } else {
+                clearInterval(sliderInterval);
+            }
+        }
+
+        // স্লাইড শো অটোমেটিক চেঞ্জ করার লজিক (অ্যানিমেশন সহ)
+        function startSlider() {
+            const slides = document.querySelectorAll('.slide');
+            let currentIndex = 0;
+
+            clearInterval(sliderInterval); // আগের কোনো ইন্টারভাল থাকলে ক্লিয়ার করবে
+            
+            sliderInterval = setInterval(() => {
+                slides[currentIndex].classList.remove('current');
+                currentIndex = (currentIndex + 1) % slides.length;
+                slides[currentIndex].classList.add('current');
+            }, 2500); // প্রতি ২.৫ সেকেন্ড পর পর ছবি পরিবর্তন হবে
+        }
+    </script>
+</body>
+</html>
